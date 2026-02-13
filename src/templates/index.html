@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>European Economic Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<h1>European Economic Dashboard</h1>
+
+<form method="get" action="/country">
+    <label>Country:</label>
+    <select name="country">
+        {% for c in countries %}
+        <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Indicator:</label>
+    <select name="indicator">
+        {% for i in indicators %}
+        <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+    </select>
+
+    <label>From:</label>
+    <select name="start_year">
+        {% for y in years %}
+        <option value="{{ y }}">{{ y }}</option>
+        {% endfor %}
+    </select>
+
+    <label>To:</label>
+    <select name="end_year">
+        {% for y in years %}
+        <option value="{{ y }}">{{ y }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Show</button>
+</form>
+
+<div class="container mt-4">
+    <div class="d-flex gap-3">
+        <a href="/ranking" class="btn btn-primary btn-lg">
+            📊 View Country Ranking
+        </a>
+
+        <a href="/compare" class="btn btn-success btn-lg">
+            🔍 Compare Countries
+        </a>
+
+        <a href="/forecast" class="btn btn-warning btn-lg">
+            Forecast Future Values
+        </a>
+    </div>
+</div>
+
+{% if stats %}
+<h2>Statistics</h2>
+<ul>
+    <li>Average: {{ stats.average }}</li>
+    <li>Min: {{ stats.min }}</li>
+    <li>Max: {{ stats.max }}</li>
+</ul>
+{% endif %}
+
+{% if map_html %}
+<div style="width: 100%; height: 90vh;">{{ map_html | safe }}</div>
+{% endif %}
+
+</body>
+</html>
